@@ -1,0 +1,30 @@
+name: Inspect Uber Artisans ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get project
+        uses: actions/checkout@v4
+
+      - name: Inspect ZIP contents
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          files = list(Path(".").glob("*.zip"))
+          if not files:
+              print("Aucun fichier ZIP trouve.")
+          for file in files:
+              print("\nARCHIVE:", file.name)
+              with zipfile.ZipFile(file) as z:
+                  for name in z.namelist():
+                      print(name)
+          PY
