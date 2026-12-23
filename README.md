@@ -15,3 +15,8 @@ Projet en cours de développement.
 Automatisation
 
 Le dépôt utilise GitHub Actions pour inspecter le contenu des fichiers ZIP.
+## Statut du projet
+Projet en cours de développement.
+
+## Automatisation
+Vérification des fichiers ZIP avec GitHub Actions.
